@@ -1,0 +1,20 @@
+{
+  "start_date": "2013-01-25",
+  "end_date": "2026-05-29",
+  "number_of_days": 3357,
+  "cumulative_return": 2.548758947289446,
+  "annualized_return": 0.09974654418541906,
+  "annualized_volatility": 0.11606414278755633,
+  "sharpe_ratio": 0.8594087871565554,
+  "max_drawdown": -0.19611398435367955,
+  "VaR_95": 0.01201387352284689,
+  "CVaR_95": 0.018655981185972108,
+  "turnover_total": 61.078080136972645,
+  "turnover_mean_daily": 0.018194244902285567,
+  "number_of_rebalances": 149,
+  "total_transaction_cost": 0.06107808013697265,
+  "average_cash_weight": 0.1336973245182864,
+  "min_cash_weight": 0.04999999999999982,
+  "max_cash_weight": 1.0,
+  "final_equity": 3.548758947289446
+}

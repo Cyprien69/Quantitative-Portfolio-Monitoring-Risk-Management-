@@ -1,0 +1,23 @@
+{
+  "method": "walk_forward",
+  "first_test_date": "2013-01-02",
+  "accuracy": 0.36552800018353254,
+  "f1_macro": 0.35856594558798144,
+  "features": [
+    "Return_5D",
+    "Return_20D",
+    "Return_60D",
+    "Return_120D",
+    "Volatility_20D",
+    "Volatility_60D",
+    "RSI_14",
+    "MACD",
+    "MACD_Signal",
+    "MACD_Hist",
+    "ADX_14",
+    "Price_vs_MA50",
+    "MA20_vs_MA50",
+    "MomentumScore",
+    "RiskAdjustedMomentum"
+  ]
+}

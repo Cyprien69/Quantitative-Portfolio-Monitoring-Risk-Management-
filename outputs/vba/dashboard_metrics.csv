@@ -1,0 +1,13 @@
+Key;Label;Value;DisplayValue
+annualized_return;Rendement annualisé;0.09974654418541906;9,97%
+cumulative_return;Rendement cumulé;2.548758947289446;254,88%
+sharpe_ratio;Sharpe;0.8594087871565554;0,86
+max_drawdown;Max drawdown;-0.19611398435367955;-19,61%
+VaR_95;VaR 95%;0.012013873522846892;1,20%
+CVaR_95;CVaR 95%;0.018655981185972108;1,87%
+annualized_volatility;Volatilité;0.11606414278755633;11,61%
+average_cash_weight;Cash moyen;0.1336973245182864;13,37%
+final_equity;Valeur finale;3.548758947289446;3,55
+number_of_rebalances;Rebalances;185;185
+rf_accuracy;Accuracy RF;0.36552800018353254;36,55%
+date;Date analyse;2026-05-29 00:00:00;2026-05-29
