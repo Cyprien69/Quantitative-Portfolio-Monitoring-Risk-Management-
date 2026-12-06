@@ -54,10 +54,17 @@ La stratégie suit le S&P 500 avec **une volatilité nettement plus faible** et 
 
 ##  Stratégie
 - **Univers** : 10 ETF multi-actifs (SPY, QQQ, IWM, EFA, EEM, VNQ, IEF, TLT, GLD, DBC).
-- **Signal** : momentum ajusté par la volatilité (fenêtres 20 / 60 j) avec filtre de tendance (prix > MM50 et MM20 > MM50). Une variante *mean reversion* (z-score) est aussi disponible (`config/configmeanrever.json`).
+- **Signal** : momentum ajusté par la volatilité (fenêtres 20 / 60 j) avec filtre de tendance (prix > MM50 et MM20 > MM50).
 - **Sélection** : top 5 actifs, avec une marge de tolérance pour limiter la rotation.
 - **Allocation** : Markowitz (maximisation du Sharpe sur 252 j), 40 % max par actif, cash autorisé.
 - **Risque** : coûts de transaction de 0,1 %, alertes de risque, rééquilibrage mensuel.
+
+## Limites
+
+- **Univers réduit** : 10 ETF cotés en dollars. Le risque de change n'est pas pris en compte pour un investisseur en euros.
+- **Exécution simplifiée** : la décision utilise les données de la veille et s'exécute au cours de clôture, avec 0,1 % de frais par transaction. Pas de slippage ni de fiscalité.
+- **Sharpe sans taux sans risque** : hypothèse retenue volontairement pour simplifier la comparaison avec le S&P 500.
+- **Données Yahoo Finance** (via yfinance) : gratuites mais non auditées.
 
 ##  Les agents
 
@@ -66,8 +73,8 @@ La stratégie suit le S&P 500 avec **une volatilité nettement plus faible** et 
 | Orchestrateur | `src/main.py` | Enchaîne toutes les étapes |
 | Data | `src/data_loader.py` | Téléchargement des prix (yfinance) |
 | Features | `src/feature_engineering.py` | Momentum, volatilité, moyennes mobiles |
-| Signal | `src/signal_momentum.py` · `src/signal_agent.py` | Scores et sélection des actifs |
-| Allocation | `src/allocation_markowitz.py` · `src/allocation_agent.py` | Calcul des poids |
+| Signal | `src/signal_momentum.py` | Scores et sélection des actifs |
+| Allocation | `src/allocation_markowitz.py` | Calcul des poids |
 | Risk | `src/risk_agent.py` | Contrôles et alertes de risque |
 | Backtest | `src/backtest_engine.py` | Simulation du portefeuille |
 | Metrics | `src/metrics.py` | Performance et risque |

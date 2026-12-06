@@ -15,7 +15,7 @@ def load_config(config_path: Path) -> dict:
 
 def load_weights(weights_path: str) -> pd.DataFrame:
     """
-    Charge les poids générés par allocation_agent.py.
+    Charge les poids générés par allocation_markowitz.py.
     """
     df = pd.read_csv(weights_path, parse_dates=["Date"])
     df = df.sort_values(by=["Date", "Ticker"]).reset_index(drop=True)
