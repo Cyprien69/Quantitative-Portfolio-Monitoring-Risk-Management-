@@ -1,4 +1,4 @@
-# 🏦 Mini Hedge Fund IA — Pipeline Python piloté depuis Excel / VBA
+# 🏦 Mini Hedge Fund IA - Pipeline Python piloté depuis Excel / VBA
 
 > Projet **ESME 2026** : architecture multi-agents de gestion de portefeuille, avec un tableau de bord Excel / VBA pour lancer le pipeline et visualiser les résultats.
 
