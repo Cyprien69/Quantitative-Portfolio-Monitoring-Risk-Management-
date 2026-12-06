@@ -1,0 +1,53 @@
+name: backtest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/backtest.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt playwright
+      - name: Ancienne version (comparaison)
+        run: |
+          cp src/model_rf.py /tmp/model_rf_new.py
+          git show 9dec703abb812c2a83352c87fed0fa6bc4d600f1:src/model_rf.py > src/model_rf.py
+          python -c "import json;c=json.load(open('config/config.json'));c['model']['train_size']=0.8;json.dump(c,open('/tmp/cfg.json','w'))"
+          cp config/config.json /tmp/cfg_new.json && cp /tmp/cfg.json config/config.json
+          for s in data_loader feature_engineering target_builder model_rf signals allocation_markowitz backtest_engine metrics benchmark; do echo "== $s"; python src/$s.py; done
+          cp /tmp/model_rf_new.py src/model_rf.py && cp /tmp/cfg_new.json config/config.json
+          rm -rf outputs
+      - name: Version corrigee (walk-forward)
+        run: |
+          python src/main.py
+          for f in outputs/backtest/*.json outputs/model/model_metrics.json; do echo "== $f"; cat $f; echo; done
+      - name: Capture du dashboard
+        run: |
+          python -m playwright install --with-deps chromium
+          (streamlit run app.py --server.headless true --server.port 8501 &) ; sleep 12
+          python - <<'PY'
+          import asyncio
+          from playwright.async_api import async_playwright
+          async def m():
+              async with async_playwright() as p:
+                  b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1400, "height": 900})
+                  await pg.goto("http://localhost:8501"); await pg.wait_for_timeout(15000)
+                  await pg.screenshot(path="docs/dashboard.png"); await b.close()
+          import os; os.makedirs("docs", exist_ok=True); asyncio.run(m())
+          PY
+      - name: Enregistre les resultats
+        run: |
+          git config user.name "Cyprien69"; git config user.email "Cyprien69@users.noreply.github.com"
+          git add -f docs/dashboard.png data/processed/prices.csv outputs/backtest/*.csv outputs/backtest/*.json outputs/model/model_metrics.json outputs/signals outputs/weights outputs/vba/*.csv
+          git reset -q outputs/backtest/effective_weights.csv || true
+          git commit -m "Resultats du backtest walk-forward"
+          git push
