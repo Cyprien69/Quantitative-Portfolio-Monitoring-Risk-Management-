@@ -23,12 +23,14 @@ jobs:
           git show 9dec703abb812c2a83352c87fed0fa6bc4d600f1:src/model_rf.py > src/model_rf.py
           python -c "import json;c=json.load(open('config/config.json'));c['model']['train_size']=0.8;json.dump(c,open('/tmp/cfg.json','w'))"
           cp config/config.json /tmp/cfg_new.json && cp /tmp/cfg.json config/config.json
-          for s in data_loader feature_engineering target_builder model_rf signals allocation_markowitz backtest_engine metrics benchmark; do echo "== $s"; python src/$s.py; done
+          for i in 1 2 3 4; do python src/data_loader.py; python -c "import pandas as pd,sys;d=pd.read_csv('data/processed/prices.csv',index_col=0);m=[c for c in d if d[c].notna().sum()<100];print('manquants',m);sys.exit(1 if m else 0)" && break; sleep 20; done
+          for s in feature_engineering target_builder model_rf signals allocation_markowitz backtest_engine metrics benchmark; do echo "== $s"; python src/$s.py; done
           cp /tmp/model_rf_new.py src/model_rf.py && cp /tmp/cfg_new.json config/config.json
-          rm -rf outputs
+          rm -rf outputs data
       - name: Version corrigee (walk-forward)
         run: |
-          python src/main.py
+          for i in 1 2 3 4; do python src/data_loader.py; python -c "import pandas as pd,sys;d=pd.read_csv('data/processed/prices.csv',index_col=0);m=[c for c in d if d[c].notna().sum()<100];print('manquants',m);sys.exit(1 if m else 0)" && break; sleep 20; done
+          for s in feature_engineering target_builder model_rf signals allocation_markowitz backtest_engine metrics benchmark momentum_benchmark export_vba; do echo "== $s"; python src/$s.py; done
           for f in outputs/backtest/*.json outputs/model/model_metrics.json; do echo "== $f"; cat $f; echo; done
       - name: Capture du dashboard
         run: |
