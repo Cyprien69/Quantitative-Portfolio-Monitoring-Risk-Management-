@@ -72,8 +72,8 @@ Le classeur `vba/orchestrator.xlsm` lance le pipeline Python et importe les CSV 
 ## 🚀 Lancer le projet
 
 ```bash
-git clone https://github.com/Cyprien69/Mini-Hedge-Fund-VBA.git
-cd Mini-Hedge-Fund-VBA
+git clone https://github.com/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-.git
+cd Quantitative-Portfolio-Monitoring-Risk-Management-
 python -m venv venv && venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 python src/main.py
