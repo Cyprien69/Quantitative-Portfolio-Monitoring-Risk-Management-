@@ -7,17 +7,26 @@
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![SciPy](https://img.shields.io/badge/SciPy-Markowitz-8CAAE6?logo=scipy&logoColor=white)
 
+
+**▶️ Essayer le dashboard en ligne :** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-?quickstart=1)
+
 ---
 
 ## 🖥️ Dashboard interactif
 
-![Dashboard](docs/dashboard.png)
+[![Ouvrir le dashboard dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-?quickstart=1)
 
+👉 Clique sur le bouton : GitHub ouvre un environnement en ligne et **lance le dashboard automatiquement** (environ 1 à 2 minutes au premier démarrage, compte GitHub requis).
+
+![Aperçu du dashboard](docs/demo.gif)
+
+5 onglets : **Performance** (vs S&P 500), **Allocation**, **Signaux**, **Risque** (VaR / CVaR, alertes) et **Comment ça marche**. Les résultats du dernier backtest sont inclus : aucun calcul n'est nécessaire.
+
+En local :
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
-Le dashboard s'ouvre dans le navigateur avec 5 onglets : **Performance** (vs S&P 500), **Allocation**, **Signaux**, **Risque** (VaR / CVaR, alertes) et **Comment ça marche**. Les résultats du dernier backtest sont inclus : aucun calcul n'est nécessaire pour l'ouvrir.
 
 ## 🎯 Objectif
 Construire une chaîne d'« agents » spécialisés qui, chacun à leur tour, récupèrent les données de marché, génèrent des signaux, allouent le portefeuille, contrôlent le risque, backtestent, produisent un reporting et alimentent un **dashboard Excel / VBA**.

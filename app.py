@@ -115,7 +115,7 @@ with tab_perf:
         fig.add_scatter(x=dd.index, y=dd["S&P 500"], name="S&P 500", fill="tozeroy", line=dict(color=GREY, width=1))
         fig.add_scatter(x=dd.index, y=dd["Stratégie"], name="Stratégie", fill="tozeroy", line=dict(color=ACCENT, width=1))
         fig.update_layout(title="Drawdown (perte depuis le plus haut)", height=330, yaxis_tickformat=".0%",
-                          hovermode="x unified", margin=dict(t=50, b=10), legend=dict(orientation="h", y=1.12))
+                          hovermode="x unified", margin=dict(t=50, b=10), legend=dict(orientation="h", y=-0.12))
         st.plotly_chart(fig, width="stretch")
     with col_b:
         yearly = pd.DataFrame({"Stratégie": strat, "S&P 500": spy}).resample("YE").last()
@@ -126,7 +126,7 @@ with tab_perf:
         fig = px.bar(yr, x="Année", y="Rendement", color="Série", barmode="group",
                      color_discrete_map={"Stratégie": ACCENT, "S&P 500": GREY})
         fig.update_layout(title="Rendement par année", height=330, yaxis_tickformat=".0%",
-                          margin=dict(t=50, b=10), legend=dict(orientation="h", y=1.12, title=None))
+                          margin=dict(t=50, b=10), legend=dict(orientation="h", y=-0.12, title=None))
         st.plotly_chart(fig, width="stretch")
 
     table = pd.DataFrame({"Stratégie": m_s, "S&P 500": m_spy, "Équipondéré": m_ew}).T
@@ -208,7 +208,7 @@ with tab_risk:
         fig.add_scatter(x=rk["Date"], y=rk["CVaR_95"], name="CVaR 95 %", line=dict(color="#dc2626"))
         fig.update_layout(title="Perte journalière potentielle (VaR / CVaR à 95 %)", height=360,
                           yaxis_tickformat=".1%", hovermode="x unified", margin=dict(t=50, b=10),
-                          legend=dict(orientation="h", y=1.12))
+                          legend=dict(orientation="h", y=-0.12))
         st.plotly_chart(fig, width="stretch")
     with col_b:
         al = alerts[(alerts["Date"].dt.date >= start) & (alerts["Date"].dt.date <= end)]
