@@ -2,14 +2,9 @@ __pycache__/
 *.pyc
 venv/
 .venv/
-logs/
+data/
+outputs/
 *.log
-# données lourdes régénérées par le pipeline
-data/raw/
-data/processed/returns.csv
-data/processed/features.csv
-outputs/dashboard/
-reports/pdf/
+~$*
 .DS_Store
 Thumbs.db
-~$*

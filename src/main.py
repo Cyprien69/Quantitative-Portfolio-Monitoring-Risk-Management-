@@ -1,92 +1,42 @@
-import json
 import subprocess
 import sys
 import time
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
 
-CONFIG_PATH = Path("config/config.json")
-
-
-def load_config(config_path: Path) -> dict:
-    """
-    Charge le fichier de configuration JSON.
-    """
-    with open(config_path, "r", encoding="utf-8") as file:
-        return json.load(file)
-
-
-def run_step(step_name: str, script_path: str) -> None:
-    """
-    Lance un script Python et vérifie son exécution.
-
-    Parameters
-    ----------
-    step_name : str
-        Nom lisible de l'étape.
-    script_path : str
-        Chemin du script Python à exécuter.
-    """
-    print(f"\n===== {step_name} =====")
-    print(f"Lancement de {script_path}...")
-
-    start_time = time.time()
-
-    result = subprocess.run(
-        [sys.executable, script_path],
-        capture_output=True,
-        text=True
-    )
-
-    end_time = time.time()
-    elapsed = end_time - start_time
-
-    if result.returncode != 0:
-        print(f"Échec de l'étape : {step_name}")
-        print("Sortie standard :")
-        print(result.stdout)
-        print("Sortie erreur :")
-        print(result.stderr)
-        raise RuntimeError(f"L'étape '{step_name}' a échoué.")
-
-    print(result.stdout)
-    print(f"Étape terminée avec succès en {elapsed:.2f} secondes.")
+STEPS = [
+    ("Data Loader", "data_loader.py"),
+    ("Feature Engineering", "feature_engineering.py"),
+    ("Target Builder", "target_builder.py"),
+    ("Random Forest", "model_rf.py"),
+    ("Hybrid Signals", "signals.py"),
+    ("Allocation Markowitz", "allocation_markowitz.py"),
+    ("Backtest", "backtest_engine.py"),
+    ("Metrics", "metrics.py"),
+    ("Market Benchmark", "benchmark.py"),
+    ("Momentum Benchmark", "momentum_benchmark.py"),
+    ("Export VBA", "export_vba.py"),
+]
 
 
-def main() -> None:
-    """
-    Orchestrateur principal du mini hedge fund IA.
-    """
-    print("Chargement de la configuration...")
-    _ = load_config(CONFIG_PATH)
+def run_step(name, script, selected_date=""):
+    print(f"\n===== {name} =====")
+    cmd = [sys.executable, str(ROOT / "src" / script)]
+    if script == "export_vba.py" and selected_date:
+        cmd.append(selected_date)
+    subprocess.run(cmd, cwd=ROOT, check=True)
 
-    pipeline_steps = [
-        ("Data Loader", "src/data_loader.py"),
-        ("Feature Engineering", "src/feature_engineering.py"),
-        ##("Signal Agent", "src/signal_agent.py"),
-        ("Signal Momentum", "src/signal_momentum.py"),
-        ("Allocation Agent", "src/allocation_markowitz.py"),
-        ("Risk Agent", "src/risk_agent.py"),
-        ("Backtest Engine", "src/backtest_engine.py"),
-        ("Metrics", "src/metrics.py"),
-        ("Reporting Agent", "src/reporting_agent.py"),
-        ("Export Dashboard", "src/export_dashboard.py"),
-        ("Benchmark", "src/benchmark.py"),
-    ]
 
-    print("\n===== DÉMARRAGE DU PIPELINE =====")
+def main():
+    start = time.time()
+    selected_date = sys.argv[1].strip() if len(sys.argv) > 1 else ""
 
-    total_start = time.time()
+    print("===== DÉMARRAGE DU PIPELINE =====")
+    for name, script in STEPS:
+        run_step(name, script, selected_date)
 
-    for step_name, script_path in pipeline_steps:
-        run_step(step_name, script_path)
-
-    total_end = time.time()
-    total_elapsed = total_end - total_start
-
-    print("\n===== PIPELINE TERMINÉ =====")
-    print(f"Temps total d'exécution : {total_elapsed:.2f} secondes.")
-    print("Tous les modules ont été exécutés avec succès.")
+    print(f"\n===== TERMINÉ en {time.time() - start:.1f}s =====")
 
 
 if __name__ == "__main__":

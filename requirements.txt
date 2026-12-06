@@ -1,10 +1,7 @@
-pandas
 numpy
-yfinance
-matplotlib
-reportlab
-openpyxl
+pandas
 scipy
+yfinance
 scikit-learn
 streamlit
 plotly
