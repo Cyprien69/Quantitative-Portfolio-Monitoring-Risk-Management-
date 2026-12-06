@@ -9,6 +9,16 @@
 
 ---
 
+## 🖥️ Dashboard interactif
+
+![Dashboard](docs/dashboard.png)
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+Le dashboard s'ouvre dans le navigateur avec 5 onglets : **Performance** (vs S&P 500), **Allocation**, **Signaux**, **Risque** (VaR / CVaR, alertes) et **Comment ça marche**. Les résultats du dernier backtest sont inclus : aucun calcul n'est nécessaire pour l'ouvrir.
+
 ## 🎯 Objectif
 Construire une chaîne d'« agents » spécialisés qui, chacun à leur tour, récupèrent les données de marché, génèrent des signaux, allouent le portefeuille, contrôlent le risque, backtestent, produisent un reporting et alimentent un **dashboard Excel / VBA**.
 
@@ -53,7 +63,7 @@ La stratégie suit le S&P 500 avec **une volatilité nettement plus faible** et 
 | Backtest | `src/backtest_engine.py` | Simulation du portefeuille |
 | Metrics | `src/metrics.py` | Performance et risque |
 | Reporting | `src/reporting_agent.py` | Graphiques |
-| Dashboard | `src/export_dashboard.py` | Export des CSV lus par Excel / VBA |
+| Dashboard | `src/export_dashboard.py` · `app.py` | Export des CSV pour Excel / VBA · dashboard web Streamlit |
 | Benchmark | `src/benchmark.py` | Comparaison avec SPY |
 
 ## 🖥️ Interface Excel / VBA
@@ -69,7 +79,7 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
-Puis ouvrir `vba/orchestrator.xlsm` (activer les macros).
+Puis ouvrir `vba/orchestrator.xlsm` (activer les macros), ou lancer le dashboard web : `streamlit run app.py`.
 
 ## 📈 Graphiques générés
 

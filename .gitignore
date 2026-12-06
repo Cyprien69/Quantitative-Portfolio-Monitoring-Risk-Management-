@@ -4,11 +4,11 @@ venv/
 .venv/
 logs/
 *.log
-data/
-outputs/*
-!outputs/backtest/
-outputs/backtest/*
-!outputs/backtest/performance_metrics.json
+# données lourdes régénérées par le pipeline
+data/raw/
+data/processed/returns.csv
+data/processed/features.csv
+outputs/dashboard/
 reports/pdf/
 .DS_Store
 Thumbs.db

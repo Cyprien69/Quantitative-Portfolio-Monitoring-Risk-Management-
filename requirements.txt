@@ -6,3 +6,5 @@ reportlab
 openpyxl
 scipy
 scikit-learn
+streamlit
+plotly
