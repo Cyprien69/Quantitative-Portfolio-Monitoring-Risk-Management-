@@ -1,4 +1,4 @@
-# 🏦 Mini Hedge Fund IA - Pipeline Python piloté depuis Excel / VBA
+#  Mini Hedge Fund IA - Pipeline Python piloté depuis Excel / VBA
 
 > Projet **ESME 2026** : architecture multi-agents de gestion de portefeuille, avec un tableau de bord Excel / VBA pour lancer le pipeline et visualiser les résultats.
 
@@ -8,15 +8,15 @@
 ![SciPy](https://img.shields.io/badge/SciPy-Markowitz-8CAAE6?logo=scipy&logoColor=white)
 
 
-**▶️ Essayer le dashboard en ligne :** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-?quickstart=1)
+** Essayer le dashboard en ligne :** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-?quickstart=1)
 
 ---
 
-## 🖥️ Dashboard interactif
+##  Dashboard interactif
 
 [![Ouvrir le dashboard dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-?quickstart=1)
 
-👉 Clique sur le bouton : GitHub ouvre un environnement en ligne et **lance le dashboard automatiquement** (environ 1 à 2 minutes au premier démarrage, compte GitHub requis).
+ Cliquer sur le bouton : GitHub ouvre un environnement en ligne et **lance le dashboard automatiquement** (environ 1 à 2 minutes au premier démarrage, compte GitHub requis).
 
 ![Aperçu du dashboard](docs/demo.gif)
 
@@ -28,14 +28,14 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## 🎯 Objectif
+##  Objectif
 Construire une chaîne d'« agents » spécialisés qui, chacun à leur tour, récupèrent les données de marché, génèrent des signaux, allouent le portefeuille, contrôlent le risque, backtestent, produisent un reporting et alimentent un **dashboard Excel / VBA**.
 
 ```
 Data → Features → Signals → Allocation → Risk → Backtest → Metrics → Reporting → Dashboard Excel
 ```
 
-## 📊 Résultats du backtest (2010 – 2025)
+##  Résultats du backtest (2010 – 2025)
 
 | Indicateur | Valeur |
 |---|---|
@@ -50,16 +50,16 @@ Data → Features → Signals → Allocation → Risk → Backtest → Metrics �
 
 La stratégie suit le S&P 500 avec **une volatilité nettement plus faible** et des drawdowns plus contenus (2020, 2022), au prix d'un rendement total inférieur sur la longue phase haussière 2023–2024.
 
-> ⚠️ Résultats de backtest sur données historiques : ils ne préjugent pas des performances futures.
+>  Résultats de backtest sur données historiques : ils ne préjugent pas des performances futures.
 
-## 🧠 Stratégie
+##  Stratégie
 - **Univers** : 10 ETF multi-actifs (SPY, QQQ, IWM, EFA, EEM, VNQ, IEF, TLT, GLD, DBC).
 - **Signal** : momentum ajusté par la volatilité (fenêtres 20 / 60 j) avec filtre de tendance (prix > MM50 et MM20 > MM50). Une variante *mean reversion* (z-score) est aussi disponible (`config/configmeanrever.json`).
 - **Sélection** : top 5 actifs, avec une marge de tolérance pour limiter la rotation.
 - **Allocation** : Markowitz (maximisation du Sharpe sur 252 j), 40 % max par actif, cash autorisé.
 - **Risque** : coûts de transaction de 0,1 %, alertes de risque, rééquilibrage mensuel.
 
-## 🤖 Les agents
+##  Les agents
 
 | Agent | Fichier | Rôle |
 |---|---|---|
@@ -75,10 +75,10 @@ La stratégie suit le S&P 500 avec **une volatilité nettement plus faible** et 
 | Dashboard | `src/export_dashboard.py` · `app.py` | Export des CSV pour Excel / VBA · dashboard web Streamlit |
 | Benchmark | `src/benchmark.py` | Comparaison avec SPY |
 
-## 🖥️ Interface Excel / VBA
+##  Interface Excel / VBA
 Le classeur `vba/orchestrator.xlsm` lance le pipeline Python et importe les CSV de `outputs/dashboard/` pour afficher les indicateurs et les graphiques.
 
-## 🚀 Lancer le projet
+##  Lancer le projet
 
 ```bash
 git clone https://github.com/Cyprien69/Quantitative-Portfolio-Monitoring-Risk-Management-.git
@@ -90,7 +90,7 @@ python src/main.py
 
 Puis ouvrir `vba/orchestrator.xlsm` (activer les macros), ou lancer le dashboard web : `streamlit run app.py`.
 
-## 📈 Graphiques générés
+##  Graphiques générés
 
 | Courbe de capital | Drawdown |
 |---|---|
