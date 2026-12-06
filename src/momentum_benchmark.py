@@ -10,6 +10,7 @@ def main():
     feat = add_momentum(feat[feat['Ticker'].isin(get_investable_tickers(cfg))], cfg)
     dates = pd.DatetimeIndex(sorted(feat['Date'].unique()))
     dates = pd.DatetimeIndex(pd.Series(dates, index=dates).groupby(dates.to_period('M')).max().values)
+    dates = dates[dates >= pd.read_csv(project_path(p['weights_raw']), parse_dates=['Date'])['Date'].min()]
     rows, max_w, top_n = [], float(s['max_weight_per_asset']), int(s['top_n_assets'])
     for d in dates:
         g = feat[feat['Date'] == d].copy(); g['Weight'] = 0.0

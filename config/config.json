@@ -155,8 +155,7 @@
     "min_samples_leaf": 20,
     "class_weight": "balanced",
     "random_state": 42,
-    "train_size": 0.8,
-    "test_size": 0.2,
+    "min_train_years": 3,
     "shuffle": false,
     "target_labels": {
       "-1": "bearish",
