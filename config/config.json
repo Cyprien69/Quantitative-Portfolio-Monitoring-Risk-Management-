@@ -1,0 +1,135 @@
+{
+  "project": {
+    "name": "Mini Hedge Fund IA",
+    "version": "2.1",
+    "description": "Backtest d'une strategie ETF basee principalement sur le momentum ajuste par la volatilite, avec compatibilite mean reversion"
+  },
+
+  "data": {
+    "start_date": "2010-01-01",
+    "end_date": "2025-01-01",
+    "frequency": "1d",
+    "price_field": "Adj Close"
+  },
+
+  "universe": {
+    "assets": [
+      {
+        "name": "SPDR S&P 500 ETF Trust",
+        "ticker": "SPY",
+        "type": "etf"
+      },
+      {
+        "name": "Invesco QQQ Trust",
+        "ticker": "QQQ",
+        "type": "etf"
+      },
+      {
+        "name": "iShares Russell 2000 ETF",
+        "ticker": "IWM",
+        "type": "etf"
+      },
+      {
+        "name": "iShares MSCI EAFE ETF",
+        "ticker": "EFA",
+        "type": "etf"
+      },
+      {
+        "name": "iShares MSCI Emerging Markets ETF",
+        "ticker": "EEM",
+        "type": "etf"
+      },
+      {
+        "name": "Vanguard Real Estate ETF",
+        "ticker": "VNQ",
+        "type": "etf"
+      },
+      {
+        "name": "iShares 7-10 Year Treasury Bond ETF",
+        "ticker": "IEF",
+        "type": "etf"
+      },
+      {
+        "name": "iShares 20+ Year Treasury Bond ETF",
+        "ticker": "TLT",
+        "type": "etf"
+      },
+      {
+        "name": "SPDR Gold Shares",
+        "ticker": "GLD",
+        "type": "etf"
+      },
+      {
+        "name": "Invesco DB Commodity Index Tracking Fund",
+        "ticker": "DBC",
+        "type": "etf"
+      }
+    ]
+  },
+
+  "strategy": {
+    "name": "momentum",
+    "long_only": true,
+    "allow_cash": true,
+    "selection_method": "top_n",
+    "top_n_assets": 5,
+    "weighting_method": "markowitz",
+    "markowitz_window_days": 252,
+    "max_weight_per_asset": 0.4,
+    "rebalancing_frequency": "monthly",
+    "rebalance_day": "Friday"
+  },
+
+  "signal": {
+  "active_signal": "momentum",
+
+  "lookback_window": 15,
+
+  "momentum_short_window": 20,
+  "momentum_long_window": 60,
+  "volatility_window": 20,
+  "trend_filter": "price_above_ma50_and_ma20_above_ma50",
+  "score_method": "risk_adjusted_momentum",
+
+  "buffer_slots": 1,
+  "min_score_threshold": 0.0,
+
+  "zscore_threshold": -0.8,
+  "mean_reversion_score_method": "negative_zscore"
+},
+
+  "risk": {
+    "benchmark": "equal_weight_universe",
+    "transaction_cost": 0.001,
+    "max_turnover": 1.0
+  },
+
+  "metrics": {
+    "performance": [
+      "cumulative_return",
+      "annualized_return",
+      "annualized_volatility",
+      "sharpe_ratio"
+    ],
+    "risk": [
+      "max_drawdown",
+      "turnover",
+      "number_of_rebalances"
+    ]
+  },
+
+  "paths": {
+    "raw_prices": "data/raw/prices_raw.csv",
+    "prices": "data/processed/prices.csv",
+    "returns": "data/processed/returns.csv",
+    "features": "data/processed/features.csv",
+    "signals": "outputs/signals/signals.csv",
+    "weights_raw": "outputs/weights/weights_raw.csv",
+    "portfolio_history": "outputs/backtest/portfolio_history.csv",
+    "performance_metrics": "outputs/backtest/performance_metrics.json",
+    "dashboard_data": "outputs/dashboard/dashboard_data.csv",
+    "charts_dir": "reports/charts/",
+    "pdf_report": "reports/pdf/technical_report.pdf",
+    "log_file": "logs/pipeline.log"
+  }
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+logs/
+*.log
+data/
+outputs/*
+!outputs/backtest/
+outputs/backtest/*
+!outputs/backtest/performance_metrics.json
+reports/pdf/
+.DS_Store
+Thumbs.db
+~$*

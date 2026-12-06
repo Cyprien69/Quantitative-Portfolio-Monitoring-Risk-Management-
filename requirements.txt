@@ -1,0 +1,8 @@
+pandas
+numpy
+yfinance
+matplotlib
+reportlab
+openpyxl
+scipy
+scikit-learn

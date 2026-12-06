@@ -1,0 +1,13 @@
+{
+  "cumulative_return": 3.5254987215047935,
+  "annualized_return": 0.10609439880336269,
+  "annualized_volatility": 0.12558036100040576,
+  "sharpe_ratio": 0.8448327266953779,
+  "max_drawdown": -0.2476296621353723,
+  "turnover_total": 118.82022260391412,
+  "turnover_mean_daily": 0.03149224028728177,
+  "number_of_rebalances": 170,
+  "average_cash_weight": 0.04346673734428846,
+  "min_cash_weight": -1.9984014443252818e-15,
+  "max_cash_weight": 1.0
+}
