@@ -109,11 +109,20 @@ def run_pipeline():
         st.code(res.stderr[-3000:])
         st.stop()
 
-REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices")]
-if not all(project_path(p).exists() for p in REQUIRED):
+REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices", "model_metrics")]
+
+def results_outdated():
+    if not all(project_path(p).exists() for p in REQUIRED):
+        return True
+    if read_json(paths["model_metrics"]).get("method") != "walk_forward":
+        return True
+    last = read_prices(paths["prices"]).index.max()
+    return (pd.Timestamp.today().normalize() - last).days > 4
+
+if results_outdated():
     st.title("Mini Hedge Fund IA")
-    st.info("Premier lancement : téléchargement des données de marché et entraînement de la Random Forest. "
-            "Cela prend quelques minutes, une seule fois.")
+    st.info("Mise à jour : téléchargement des dernières données de marché et entraînement de la Random Forest. "
+            "Cela prend quelques minutes.")
     run_pipeline()
     st.rerun()
 
@@ -121,7 +130,7 @@ last_data = read_prices(paths["prices"]).index.max()
 st.sidebar.caption(f"Données jusqu'au {last_data:%d/%m/%Y}")
 if (pd.Timestamp.today().normalize() - last_data).days > 7:
     st.sidebar.warning("Les données ne sont pas à jour.")
-if st.sidebar.button("Mettre à jour les données", use_container_width=True):
+if st.sidebar.button("Mettre à jour les données", width="stretch"):
     run_pipeline()
     st.rerun()
 
@@ -233,12 +242,12 @@ with tab1:
                     hole=0.25,
                 )
                 fig_synth.update_traces(textinfo="label+percent")
-                st.plotly_chart(fig_synth, use_container_width=True)
+                st.plotly_chart(fig_synth, width="stretch")
             with col_table:
                 st.write("**Détail des poids**")
                 table = pie_rows.copy()
                 table["Poids"] = table["Poids"].map(pct)
-                st.dataframe(table.set_index("Actif"), use_container_width=True)
+                st.dataframe(table.set_index("Actif"), width="stretch")
 # =========================
 # Signaux
 # =========================
@@ -288,7 +297,7 @@ with tab2:
             "PositionBefore", "PositionAfter", "DecisionReason",
         ]
         cols = [c for c in cols if c in asset_signals.columns]
-        st.dataframe(asset_signals[cols].tail(15), use_container_width=True)
+        st.dataframe(asset_signals[cols].tail(15), width="stretch")
 
 # =========================
 # État du portefeuille
@@ -332,7 +341,7 @@ with tab3:
                 hole=0.25,
             )
             fig.update_traces(textinfo="label+percent")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         st.subheader("Détail de l'allocation")
         cols = [
@@ -340,7 +349,7 @@ with tab3:
             "Score", "Weight", "TotalInvestedWeight", "CashWeight", "NumSelected",
         ]
         cols = [c for c in cols if c in weights_view.columns]
-        st.dataframe(weights_view[cols].sort_values("Weight", ascending=False), use_container_width=True)
+        st.dataframe(weights_view[cols].sort_values("Weight", ascending=False), width="stretch")
 
 # =========================
 # Comparaison stratégies
@@ -366,7 +375,7 @@ with tab4:
     display["Valeur finale"] = display["Valeur finale"].map(num)
 
 
-    st.dataframe(display, use_container_width=True)
+    st.dataframe(display, width="stretch")
 
     st.subheader("Évolution des trois stratégies")
 
@@ -478,13 +487,13 @@ with tab5:
                 st.write("**Votre répartition actuelle :**")
                 pie_manual = pd.DataFrame({"Actif": user_assets, "Poids": user_weights})
                 fig_manual = px.pie(pie_manual, names="Actif", values="Poids", hole=0.3, color_discrete_sequence=px.colors.sequential.RdBu)
-                st.plotly_chart(fig_manual, use_container_width=True)
+                st.plotly_chart(fig_manual, width="stretch")
 
             with col_right:
                 st.write("**Répartition conseillée (Optimisation Risque) :**")
                 pie_rec = pd.DataFrame({"Actif": user_assets, "Poids": recommended_weights.values})
                 fig_rec = px.pie(pie_rec, names="Actif", values="Poids", hole=0.3, color_discrete_sequence=px.colors.sequential.Viridis)
-                st.plotly_chart(fig_rec, use_container_width=True)
+                st.plotly_chart(fig_rec, width="stretch")
 
            
             st.write("**Analyse du risque par actif :**")

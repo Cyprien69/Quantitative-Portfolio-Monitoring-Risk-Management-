@@ -7,7 +7,7 @@
   },
   "updateContentCommand": "pip3 install --user -r requirements.txt",
   "postAttachCommand": {
-    "dashboard": "streamlit run app.py --server.enableCORS false --server.enableXsrfProtection false"
+    "dashboard": "git pull --ff-only || true; streamlit run app.py --server.enableCORS false --server.enableXsrfProtection false"
   },
   "portsAttributes": {
     "8501": { "label": "Dashboard", "onAutoForward": "openPreview" }
