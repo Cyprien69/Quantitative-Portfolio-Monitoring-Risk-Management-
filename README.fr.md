@@ -42,6 +42,8 @@ Le classeur doit rester à la racine du projet, à côté du dossier `src/`. Act
 | Ratio de Sharpe | **0,86** | 0,68 | 0,88 |
 | Max drawdown | **−19,6 %** | −22,7 % | −33,7 % |
 
+Chiffres arrêtés à juin 2026. Le dashboard peut mettre les données à jour jusqu'à aujourd'hui (bouton dans la barre latérale) : les chiffres évoluent donc légèrement avec le temps.
+
 La stratégie rend moins que le S&P 500 mais avec une volatilité bien plus faible et un drawdown divisé par presque 2. La Random Forest est réentraînée chaque année uniquement sur le passé (walk-forward) : toutes les prédictions utilisées dans le backtest sont hors échantillon. Les années 2010 – 2012 servent seulement à l'entraînement initial.
 
 ![Dashboard](docs/dashboard.png)

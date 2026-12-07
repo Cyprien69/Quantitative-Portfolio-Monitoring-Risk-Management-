@@ -91,26 +91,38 @@ def metric_row(name, hist):
 # =========================
 # Chargement des fichiers
 # =========================
-st.set_page_config(page_title="Mini Hedge Fund IA", page_icon="🏦", layout="wide")
+st.set_page_config(page_title="Mini Hedge Fund IA", layout="wide")
 
 cfg = read_json("config/config.json")
 paths = cfg["paths"]
 
 # =========================
-# Premier lancement : calcul automatique des résultats
+# Calcul du pipeline (premier lancement ou mise à jour)
 # =========================
-REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices")]
-if not all(project_path(p).exists() for p in REQUIRED):
-    import subprocess, sys
-    st.title("Mini Hedge Fund IA")
-    st.info("Premier lancement : téléchargement des données de marché et entraînement de la Random Forest. "
-            "Cela prend quelques minutes, une seule fois.")
+import subprocess, sys
+
+def run_pipeline():
     with st.spinner("Calcul du pipeline (src/main.py)…"):
         res = subprocess.run([sys.executable, str(ROOT / "src" / "main.py")], cwd=ROOT, capture_output=True, text=True)
     if res.returncode != 0:
         st.error("Le pipeline a échoué.")
         st.code(res.stderr[-3000:])
         st.stop()
+
+REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices")]
+if not all(project_path(p).exists() for p in REQUIRED):
+    st.title("Mini Hedge Fund IA")
+    st.info("Premier lancement : téléchargement des données de marché et entraînement de la Random Forest. "
+            "Cela prend quelques minutes, une seule fois.")
+    run_pipeline()
+    st.rerun()
+
+last_data = read_prices(paths["prices"]).index.max()
+st.sidebar.caption(f"Données jusqu'au {last_data:%d/%m/%Y}")
+if (pd.Timestamp.today().normalize() - last_data).days > 7:
+    st.sidebar.warning("Les données ne sont pas à jour.")
+if st.sidebar.button("Mettre à jour les données", use_container_width=True):
+    run_pipeline()
     st.rerun()
 
 history = read_csv(paths["portfolio_history"])

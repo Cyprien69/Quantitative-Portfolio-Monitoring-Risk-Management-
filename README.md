@@ -42,6 +42,8 @@ The workbook must stay at the root of the project, next to the `src/` folder. En
 | Sharpe ratio | **0.86** | 0.68 | 0.88 |
 | Max drawdown | **−19.6%** | −22.7% | −33.7% |
 
+Figures as of June 2026. The dashboard can update the data to today (button in the sidebar), so the figures change slightly over time.
+
 The strategy returns less than the S&P 500 but with much lower volatility and a drawdown almost halved. The Random Forest is retrained every year using past data only (walk-forward): every prediction used in the backtest is out-of-sample. The years 2010 – 2012 are only used for the initial training.
 
 ![Dashboard](docs/dashboard.png)

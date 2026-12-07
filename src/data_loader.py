@@ -16,7 +16,7 @@ def save(df, path):
 def main():
     cfg = load_config()
     tickers = get_all_tickers(cfg)
-    data = yf.download(tickers, start=cfg['data']['start_date'], end=cfg['data']['end_date'],
+    data = yf.download(tickers, start=cfg['data']['start_date'], end=cfg['data'].get('end_date') or None,
                        interval='1d', auto_adjust=False, progress=False, group_by='column')
     close = field(data, 'Adj Close', tickers).ffill().dropna(how='all')
     high = field(data, 'High', tickers).reindex(close.index).ffill()
